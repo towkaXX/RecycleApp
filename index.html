@@ -1,0 +1,67 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCode/Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+  <div class="web inter">
+    <h1>♻ GreenCode</h1>
+    <h3>Recycle Right, Make the Earth Bright</h3>
+  </div>
+
+<p id="result">Scan a code...</p>
+<button onclick="startScanner()">Start Scan</button>
+<div id="qr-reader" style="width:300px; margin-top:15px;"></div>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+    function startScanner() {
+        const qrReader = new Html5Qrcode("qr-reader");
+
+        qrReader.start(
+            { facingMode: "environment" },   // الكاميرا الخلفية للموبايل
+            {
+                fps: 10,
+                qrbox: 250
+            },
+            qrCodeMessage => {
+                document.getElementById("result").innerText =
+                    "Scanned Code: " + qrCodeMessage;
+
+                qrReader.stop();
+
+                // هنا تضيف نظام النقاط أو طريقة إعادة التدوير
+                if (qrCodeMessage === "123") {
+                    alert("Plastic detected! You earned 10 points!");
+                } else if (qrCodeMessage === "456") {
+                    alert("Paper detected! You earned 10 points!");
+                } else {
+                    alert("Unknown product");
+                }
+            },
+            errorMessage => {
+                console.log("Scanning…", errorMessage);
+            }
+        ).catch(err => {
+            console.error("Camera start failed", err);
+        });
+    }
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+
+
+
+
+
+   
+
